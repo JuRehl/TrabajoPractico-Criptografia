@@ -65,7 +65,7 @@ class TrustAnchor:
 
     def __init__(self, root, cert, crl):
         self.root = root
-        self.cert = cert                # certificado de la AC subordinada (secretaría)
+        self.cert = cert               
         self.crl = crl
         self.public_key: ec.EllipticCurvePublicKey = cert.public_key()
 
@@ -157,7 +157,6 @@ class Secretaria:
     def unlock(cls, data_dir: Path, passphrase: str, expected_fingerprint: str | None = None) -> "Secretaria":
         anchor = TrustAnchor.load(data_dir, expected_fingerprint)
         key = _unlock_key(_paths(data_dir)["sub_key"], passphrase, KEY_AAD, "secretaría")
-        # Confirmación de que la clave descifrada corresponde al certificado de la cadena
         if not _same_key(key, anchor.cert):
             raise IntegrityError("La clave de firma no corresponde al certificado")
         return cls(key, anchor)

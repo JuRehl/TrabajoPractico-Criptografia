@@ -58,7 +58,6 @@ class GradesView:
 class AcademicService:
     def __init__(self, data_dir: Path, users: UserService):
         self.users = users
-        # Zona de la secretaría: solo ella escribe; para el estudiante es de solo lectura.
         zone = Path(data_dir) / "secretaria"
         self.records = JsonStore(zone / "records.json", protect=True)
         self.plan_store = JsonStore(zone / "plan.json", protect=True)

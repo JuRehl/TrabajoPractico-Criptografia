@@ -1,13 +1,13 @@
-"""PKI de dos niveles con X.509: AC raíz -> AC subordinada (secretaría).
+"""PKI de dos niveles con certificados X.509: AC raíz → AC subordinada (secretaría).
 
-* AC raíz: certificado autofirmado (CA, pathLen=1, keyCertSign + cRLSign). Es la única
-  ancla de confianza; su clave solo se usa para emitir el certificado de la subordinada
-  y la CRL. Su huella SHA-256 es la que se fija con --trust-fingerprint.
-* AC subordinada (secretaría): certificado emitido por la raíz (CA, pathLen=0,
-  digitalSignature + keyCertSign + cRLSign). Su clave firma matrículas, plan y notas.
-* CRL firmada por la raíz: permite revocar el certificado de la subordinada.
-* Estudiantes (entidad final): la secretaría emite un certificado X.509 que liga el
-  nombre de usuario (CN) con su clave pública X25519 (CA=false, solo keyAgreement).
+AC raíz: certificado autofirmado que actúa como ancla de confianza (pathLen=1). 
+Firma el certificado de la subordinada y la CRL. Su huella SHA-256 se utiliza con 
+--trust-fingerprint.
+AC subordinada: emitida por la raíz (pathLen=0). Se encarga de firmar los certificados 
+de estudiantes y los documentos de matrículas, planes y notas.
+CRL: firmada por la raíz, permite revocar el certificado de la subordinada.
+Estudiantes: reciben un certificado X.509 que vincula su usuario (CN) con su clave 
+pública X25519 (CA=false, keyAgreement).
 """
 import datetime as dt
 
