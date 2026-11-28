@@ -125,6 +125,7 @@ detectando por la firma y el tag; solo el borrado deliberado quedaría sin detec
 ## Limitaciones conocidas (para la memoria / defensa)
 
 * PKI de dos niveles local: la clave de la AC raíz vive en el mismo disco (en producción estaría offline o en un HSM), no hay OCSP ni distribución de la CRL, y tras revocar no hay comando para emitir una secretaría nueva (re-certificación).
+* La CRL caduca al año (`CRL_DAYS = 365`) y solo se vuelve a emitir al revocar: pasado ese plazo la aplicación rechazaría todas las firmas ("La CRL ha caducado") hasta que la raíz publique una nueva. Falta un comando de renovación periódica.
 * Los certificados de estudiante no tienen CRL propia: para "revocar" a un estudiante se re-emite su certificado o se borra.
 * Al revocar se rechaza todo lo firmado por la secretaría, también lo anterior a la revocación (no hay sellado de tiempo).
 * La lista de contraseñas comunes es corta; en producción se usaría una lista grande de contraseñas filtradas.
