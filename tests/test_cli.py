@@ -59,7 +59,7 @@ class CliTests(TmpDirCase):
 
         r = self.run_cli("init-secretaria")
         self.assertIn("AC raíz", r.stdout)
-        fp = r.stdout.split("ancla de confianza):")[1].split()[0]
+        fp = r.stdout.split("Huella SHA-256 de la AC raíz:")[1].split()[0]
         self.assertEqual(self.run_cli("register", "alice").returncode, 0)
         self.assertEqual(self.run_cli("register", "alice").returncode, 1)  # duplicado
 
