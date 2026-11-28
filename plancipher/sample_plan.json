@@ -6,6 +6,7 @@
     {"code": "BBDD", "name": "Bases de Datos", "credits": 6},
     {"code": "SOFT", "name": "Dirección de Proyectos de Software", "credits": 6},
     {"code": "OPER", "name": "Gestión de Operaciones", "credits": 6},
+    {"code": "DISE", "name": "Diseño Organizativo", "credits": 6},
     {"code": "TFG", "name": "Trabajo Fin de Grado", "credits": 12}
   ]
 }

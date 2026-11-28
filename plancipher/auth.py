@@ -43,7 +43,7 @@ class Session:
 
 def validate_username(username: str) -> str:
     if not isinstance(username, str) or not USERNAME_RE.fullmatch(username):
-        raise ValidationError("Usuario inválido: 3-32 caracteres [a-z0-9_.-], sin empezar por símbolo")
+        raise ValidationError("Usuario inválido: Debe contener de 3-32 caracteres que esten en la expresión [a-z0-9_.-], sin empezar por símbolo")
     return username
 
 
@@ -55,7 +55,7 @@ def validate_password(username: str, password: str) -> None:
     if len(set(password)) < 5:
         raise ValidationError("La contraseña es demasiado repetitiva")
     if is_common_password(password):
-        raise ValidationError("La contraseña es demasiado común (aparece en listas de diccionario)")
+        raise ValidationError("La contraseña es demasiado común")
 
 
 class UserService:

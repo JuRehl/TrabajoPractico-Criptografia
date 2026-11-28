@@ -34,7 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="plancipher", description="PlanCipher: planning y notas cifrados")
     p.add_argument("--data-dir", default=os.environ.get("PLANCIPHER_DATA", "data"), help="directorio de datos")
     p.add_argument("--trust-fingerprint", default=os.environ.get("PLANCIPHER_TRUST_FP"),
-                   help="huella SHA-256 esperada del certificado de la AC raíz (ancla de confianza)")
+                   help="huella SHA-256 esperada del certificado de la AC raíz")
     p.add_argument("--debug", action="store_true", help="log de depuración (algoritmos, longitudes; nunca secretos)")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -85,7 +85,7 @@ def run(args) -> int:
         sec = Secretaria.unlock(data, passphrase)
         AcademicService(data, _users(data)).publish_plan(sec, plan)
         print("PKI creada: AC raíz -> AC subordinada (secretaría) + CRL.")
-        print(f"Huella SHA-256 de la AC raíz (ancla de confianza):\n  {fingerprint}")
+        print(f"Huella SHA-256 de la AC raíz:\n  {fingerprint}")
         print("Plan de estudios publicado y firmado.")
 
     elif args.cmd == "revoke-secretaria":
